@@ -1,0 +1,18 @@
+:root{
+  --hex-void:#050505;
+  --hex-panel:#0e0e11;
+  --hex-card:#131318;
+  --hex-fg:#f6f4f2;
+  --hex-mut:#a8a8af;
+  --hex-dim:#5f5f67;
+  --fs-sans:'Inter',system-ui,sans-serif;
+  --fs-head:'Bricolage Grotesque',sans-serif;
+  --fs-org:'Bangers',cursive;
+  --fs-mono:'JetBrains Mono',monospace;
+  --hex-hero-hero:#ff4b4b;
+  --hex-skill:#ff4b4b;
+  --hex-exp:#ff7d36;
+  --hex-proj:#ffa828;
+  --hex-cert:#8dff55;
+  --hex-edu:#26f2d5;
+}

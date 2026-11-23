@@ -1,12 +1,11 @@
 import Container from '../layout/Container'
 import SectionHeading from '../ui/SectionHeading'
-import Reveal from '../ui/Reveal'
 import Tag from '../ui/Tag'
 import { skills } from '../../data/skills'
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-t-2 border-ink bg-comic-yellow/10">
+    <section id="skills" className="border-t border-white/10 bg-[#050505] relative">
       <Container className="py-16 sm:py-24">
         <SectionHeading
           index="02"
@@ -16,18 +15,17 @@ export default function Skills() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, i) => (
-            <Reveal key={group.category} delay={(i % 3) * 0.08}>
-              <div className="card-lift h-full border-2 border-ink bg-surface p-5 shadow-comic">
-                <h3 className="mb-4 font-heading text-lg font-extrabold text-ink">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <Tag key={item}>{item}</Tag>
-                  ))}
-                </div>
+            <div key={group.category} className="border border-white/10 bg-card p-4 transition-colors hover:border-accent/60">
+              <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-fg">{group.category}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               </div>
-            </Reveal>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <Tag key={item} variant="chip-chiff">{item}</Tag>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </Container>

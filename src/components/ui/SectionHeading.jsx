@@ -2,16 +2,16 @@ export default function SectionHeading({ index, title, subtitle }) {
   return (
     <div className="mb-10 sm:mb-14">
       <div className="mb-4 flex items-center gap-3">
-        <span className="font-display text-lg tracking-wide text-comic-red sm:text-xl">
-          {'//'} {index}
+        <span className="font-mono text-sm tracking-wide text-accent sm:text-base">
+          {'//'} {index}.md
         </span>
-        <span className="h-[3px] w-12 bg-ink" aria-hidden="true" />
+        <span className="h-px w-12 bg-white/30" aria-hidden="true" />
       </div>
-      <h2 className="font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+      <h2 className="font-heading text-4xl font-bold tracking-tight text-fg sm:text-5xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 max-w-2xl text-base text-muted">{subtitle}</p>
+        <p className="mt-3 max-w-2xl text-sm text-mut sm:text-base">{subtitle}</p>
       )}
     </div>
   )

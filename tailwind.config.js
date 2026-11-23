@@ -1,33 +1,34 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        paper: '#F4F1EA',
-        surface: '#FFFFFF',
-        ink: '#15151A',
-        muted: '#5B5B63',
-        comic: {
-          red: '#E23A3A',
-          blue: '#2F5BEA',
-          yellow: '#F5C518',
-          green: '#3FA14D',
-          pink: '#FF4FA3',
-        },
+        void: '#050505',
+        panel: '#0e0e11',
+        card: '#131318',
+        fg: '#f6f4f2',
+        mut: '#a8a8af',
+        dim: '#5f5f67',
+        accent: '#ff4b4b',
+        hero: '#ff4b4b',
+        skill: '#ff7d36',
+        exp: '#ffa828',
+        proj: '#ffcc2a',
+        cert: '#8dff55',
+        edu: '#26f2d5',
       },
       fontFamily: {
-        display: ['Bangers', 'cursive'],
-        heading: ['"Bricolage Grotesque"', 'sans-serif'],
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        heading: ['Bricolage Grotesque', 'sans-serif'],
+        display: ['Bangers', 'cursive'],
       },
       boxShadow: {
-        comic: '5px 5px 0 0 #15151A',
-        'comic-sm': '3px 3px 0 0 #15151A',
-        'comic-lg': '8px 8px 0 0 #15151A',
-      },
-      maxWidth: {
-        content: '1100px',
+        'tech-sm': '0 0 0 1px rgba(255,255,255,.06)',
+        'tech': '0 0 0 1px rgba(255,255,255,.08)',
+        'tech-lg': '0 0 0 1px rgba(255,255,255,.1)',
       },
     },
   },

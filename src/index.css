@@ -1,3 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@import './css/design-tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,15 +12,15 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-void text-fg font-sans antialiased;
   }
 
   ::selection {
-    @apply bg-comic-yellow text-ink;
+    @apply bg-accent text-void;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-paper;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-void;
   }
 
   section {
@@ -31,66 +35,138 @@
 }
 
 @layer components {
-  .halftone {
-    background-image: radial-gradient(rgba(21, 21, 26, 0.18) 1.4px, transparent 1.6px);
-    background-size: 11px 11px;
-  }
-
-  .halftone-light {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1.4px, transparent 1.6px);
-    background-size: 11px 11px;
-  }
-
-  .pixel-grid {
+  .monitor {
+    background-color: var(--hex-void);
     background-image:
-      linear-gradient(to right, rgba(21, 21, 26, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(21, 21, 26, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
+      linear-gradient(to right, var(--hex-panel) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--hex-panel) 1px, transparent 1px);
+    background-size: 61px 61px;
   }
 
-  .comic-lines {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(21, 21, 26, 0.07) 0 2px,
-      transparent 2px 16px
-    );
+  .monitor-scanline {
+    animation: monitor-scan 1.6s infinite linear;
   }
 
-  /* Manga-style radial speed lines emanating from the top-right */
-  .speed-rays {
-    background: repeating-conic-gradient(
-      from 0deg at 70% 30%,
-      rgba(21, 21, 26, 0.1) 0deg 2deg,
-      transparent 2deg 8deg
-    );
-    -webkit-mask-image: radial-gradient(closest-side at 70% 30%, #000, transparent 78%);
-    mask-image: radial-gradient(closest-side at 70% 30%, #000, transparent 78%);
+  .grid-row {
+    background-image:
+      linear-gradient(var(--hex-panel) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hex-panel) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 
-  /* Fake ink outline so Bangers headings pop like comic lettering */
-  .comic-stroke {
-    text-shadow:
-      -2px 0 0 #15151a,
-      2px 0 0 #15151a,
-      0 -2px 0 #15151a,
-      0 2px 0 #15151a,
-      4px 4px 0 #15151a;
+  .pane-header {
+    background-color: var(--hex-panel);
+    border-bottom: 1px solid var(--hex-panel);
+    transition: border-color 0.2s ease;
   }
 
-  /* Blocky comic button that presses into its own shadow on click */
-  .comic-press {
-    @apply transition-[transform,box-shadow] duration-100;
-  }
-  .comic-press:active {
-    transform: translate(5px, 5px);
-    box-shadow: 0 0 0 0 #15151a;
+  .pane-content {
+    background-color: var(--hex-card);
+    transition: background-color 0.2s ease;
   }
 
-  .card-lift {
-    @apply transition-[transform,box-shadow] duration-200;
+  .pane-hover:hover {
+    border-color: var(--hex-accent);
+    box-shadow: inset 0 0 0 1px var(--hex-accent);
   }
-  .card-lift:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 8px 8px 0 0 #15151a;
+
+  .loading-bar {
+    background-image: linear-gradient(90deg, transparent, var(--hex-accent), transparent);
+    animation: slide 1.2s infinite linear;
+  }
+
+  .glow {
+    box-shadow: 0 0 20px -5px var(--hex-accent);
+  }
+
+  .nav-link {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background-color: var(--hex-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .tech-tile {
+    border: 1px solid var(--hex-panel);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tech-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--hex-accent);
+  }
+
+  .text-keyword { color: var(--hex-fg); }
+  .text-string  { color: var(--hex-accent-1); }
+  .text-comment { color: var(--hex-dim); }
+
+  .theme-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--hex-accent);
+    animation: pulse 1.4s infinite both;
+  }
+
+  .window-bar {
+    border-bottom: 1px solid var(--hex-panel);
+  }
+}
+
+@keyframes monitor-scan {
+  0% {
+    background-position: 0 0, 0 50%;
+  }
+  100% {
+    background-position: 0 200%, 0 -200%;
+  }
+}
+
+@keyframes slide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 var(--hex-accent);
+  }
+  70% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor-scanline,
+  .loading-bar,
+  .theme-dot {
+    animation: none;
   }
 }

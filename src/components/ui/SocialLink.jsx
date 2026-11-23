@@ -1,7 +1,5 @@
 import Button from './Button'
 
-// Renders a social/action control. If `href` is empty (placeholder),
-// it becomes an inert "coming soon" control instead of a broken link.
 export default function SocialLink({
   href,
   label,
@@ -19,7 +17,7 @@ export default function SocialLink({
       >
         {icon}
         <span>{label}</span>
-        <span className="ml-1 font-display text-[8px] text-ink/60">soon</span>
+        <span className="font-mono text-[8px] text-white/40">sleeping</span>
       </Button>
     )
   }

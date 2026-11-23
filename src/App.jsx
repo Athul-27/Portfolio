@@ -11,10 +11,10 @@ import Contact from './components/sections/Contact'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-paper">
+    <div className="min-h-screen bg-[#050505] font-sans text-[#f6f4f2]">
       <a
         href="#home"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:border-2 focus:border-ink focus:bg-comic-yellow focus:px-3 focus:py-2 focus:font-heading"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:border border-accent focus:bg-accent focus:px-3 focus:py-2"
       >
         Skip to content
       </a>

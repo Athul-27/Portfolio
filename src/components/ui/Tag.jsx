@@ -1,8 +1,10 @@
-export default function Tag({ children, className = '' }) {
+export default function Tag({ children, className = '', variant }) {
+  const styles = {
+    'chip': 'font-mono text-[10px] uppercase border border-white/20 text-fg',
+    'chip-chiff': 'font-mono text-[10px] uppercase border border-accent/40 bg-accent/10 text-fg',
+  }
   return (
-    <span
-      className={`inline-flex items-center border-2 border-ink bg-surface px-2.5 py-1 text-xs font-semibold text-ink shadow-comic-sm ${className}`}
-    >
+    <span className={`${styles[variant] || styles.chip} ${className} px-2 py-0.5`}>
       {children}
     </span>
   )
