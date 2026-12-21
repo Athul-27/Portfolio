@@ -17,7 +17,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050505]/80 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-void/80 backdrop-blur">
       <Container>
         <nav className="flex h-16 items-center justify-between">
           <a

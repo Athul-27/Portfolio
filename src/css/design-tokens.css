@@ -7,12 +7,13 @@
   --hex-dim:#5f5f67;
   --fs-sans:'Inter',system-ui,sans-serif;
   --fs-head:'Bricolage Grotesque',sans-serif;
-  --fs-org:'Bangers',cursive;
   --fs-mono:'JetBrains Mono',monospace;
-  --hex-hero-hero:#ff4b4b;
-  --hex-skill:#ff4b4b;
-  --hex-exp:#ff7d36;
-  --hex-proj:#ffa828;
+  --hex-accent:#ff4b4b;
+  --hex-accent-1:#ffcc2a;
+  --hex-hero:#ff4b4b;
+  --hex-skill:#ff7d36;
+  --hex-exp:#ffa828;
+  --hex-proj:#ffcc2a;
   --hex-cert:#8dff55;
   --hex-edu:#26f2d5;
 }

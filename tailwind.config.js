@@ -23,7 +23,6 @@ export default {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
         heading: ['Bricolage Grotesque', 'sans-serif'],
-        display: ['Bangers', 'cursive'],
       },
       boxShadow: {
         'tech-sm': '0 0 0 1px rgba(255,255,255,.06)',

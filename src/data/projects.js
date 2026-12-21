@@ -3,7 +3,7 @@ export const projects = [
     id: 'deepfake',
     title: 'Cross-Lingual Audio Deepfake Detection',
     subtitle: 'Using Vision Transformers',
-    accent: 'comic-red',
+
     blurb:
       'An audio deepfake detection system that turns sound into Mel-spectrogram images and classifies them with Vision Transformers.',
     bullets: [
@@ -19,7 +19,7 @@ export const projects = [
     id: 'fairness',
     title: 'Adaptive Fairness for Skin Cancer Diagnosis',
     subtitle: 'Real-Time Fairness in Federated Learning',
-    accent: 'comic-blue',
+
     blurb:
       'A federated learning framework for fair skin cancer diagnosis across diverse skin tones, with privacy-preserving distributed training.',
     bullets: [
@@ -35,7 +35,7 @@ export const projects = [
     id: 'iot',
     title: 'Network Anomaly Detection in IoT',
     subtitle: 'Knowledge-Distilled Temporal Convolutional Networks',
-    accent: 'comic-yellow',
+
     blurb:
       'A lightweight IoT intrusion detection system that shrinks the model with knowledge distillation while keeping strong accuracy.',
     bullets: [
@@ -51,7 +51,7 @@ export const projects = [
     id: 'hrms',
     title: 'Full-Stack HR Management System',
     subtitle: 'Role-based Human Resource Platform',
-    accent: 'comic-green',
+
     blurb:
       'A role-based HR application covering the employee lifecycle, from attendance and payroll to recruitment and reporting.',
     bullets: [
