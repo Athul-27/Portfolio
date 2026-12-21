@@ -1,13 +1,25 @@
+import { lazy, Suspense } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
-import About from './components/sections/About'
-import Skills from './components/sections/Skills'
-import Experience from './components/sections/Experience'
-import Projects from './components/sections/Projects'
-import Education from './components/sections/Education'
-import Certifications from './components/sections/Certifications'
-import Contact from './components/sections/Contact'
+
+const About = lazy(() => import('./components/sections/About'))
+const Skills = lazy(() => import('./components/sections/Skills'))
+const Experience = lazy(() => import('./components/sections/Experience'))
+const Projects = lazy(() => import('./components/sections/Projects'))
+const Education = lazy(() => import('./components/sections/Education'))
+const Certifications = lazy(() => import('./components/sections/Certifications'))
+const Contact = lazy(() => import('./components/sections/Contact'))
+
+function SectionFallback() {
+  return (
+    <div className="flex min-h-[40vh] items-center justify-center">
+      <span className="font-mono text-xs uppercase tracking-widest text-mut">
+        loading...
+      </span>
+    </div>
+  )
+}
 
 export default function App() {
   return (
@@ -23,13 +35,15 @@ export default function App() {
 
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Certifications />
-        <Contact />
+        <Suspense fallback={<SectionFallback />}>
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Education />
+          <Certifications />
+          <Contact />
+        </Suspense>
       </main>
 
       <Footer />
