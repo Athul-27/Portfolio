@@ -26,7 +26,6 @@ function SectionFallback() {
 }
 
 export default function App() {
-  const [wallMode, setWallMode] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const { theme, setTheme, themes } = useTheme()
 
@@ -42,7 +41,6 @@ export default function App() {
     bindings[String(i + 1)] = () => goSection(item.id)
   })
   bindings.t = () => setTheme(themes[(themes.indexOf(theme) + 1) % themes.length])
-  bindings.w = () => setWallMode((v) => !v)
   bindings['?'] = () => setHelpOpen((v) => !v)
   bindings.Escape = () => setHelpOpen(false)
   useHotkeys(bindings)
@@ -59,7 +57,7 @@ export default function App() {
       <Navbar />
 
       <main>
-        <Hero wallMode={wallMode} onToggleWall={() => setWallMode((v) => !v)} />
+        <Hero />
         <Suspense fallback={<SectionFallback />}>
           <About />
           <Skills />

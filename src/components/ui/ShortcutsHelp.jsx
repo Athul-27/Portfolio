@@ -12,7 +12,6 @@ function Key({ children }) {
 
 const extraRows = [
   { keys: ['T'], desc: 'Cycle theme' },
-  { keys: ['W'], desc: 'Toggle code wall' },
   { keys: ['?'], desc: 'Toggle this help' },
   { keys: ['Esc'], desc: 'Close' },
 ]
