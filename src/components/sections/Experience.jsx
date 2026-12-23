@@ -34,7 +34,7 @@ export default function Experience() {
                 <div className="border border-white/10 bg-card p-5 sm:p-6 hover:border-accent/40 transition-colors">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-mono text-base font-semibold text-fg">
-                      {''}{item.role}
+                      {item.role}
                     </h3>
                     {(item.org || item.period) && (
                       <p className="font-mono text-[11px] uppercase tracking-wider text-mut">

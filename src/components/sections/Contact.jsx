@@ -23,7 +23,7 @@ export default function Contact() {
             <div className="relative grid gap-8 lg:grid-cols-[1.3fr_1fr]">
               <div>
                 <h3 className="font-mono text-2xl font-bold text-fg sm:text-3xl">
-                  Let&amp;apos;s build something <span className="text-accent">unbreakable</span>.
+                  Let&apos;s build something <span className="text-accent">unbreakable</span>.
                 </h3>
                 <p className="mt-3 max-w-xl text-sm text-mut sm:text-base">
                   Whether it&apos;s a full-stack role, an AI/ML project, or just a question about
