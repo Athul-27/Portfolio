@@ -8,10 +8,13 @@ import '@fontsource/jetbrains-mono/600.css'
 import '@fontsource/jetbrains-mono/700.css'
 import '@fontsource-variable/bricolage-grotesque'
 import App from './App'
+import { ThemeProvider } from './lib/useTheme'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </StrictMode>
 )

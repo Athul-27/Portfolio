@@ -27,7 +27,7 @@ export default function Experience() {
             <Reveal key={i} delay={i * 0.08}>
               <article className="relative pb-10 last:pb-0">
                 <div
-                  className="absolute left-[-33px] top-1 h-4 w-4 border border-accent bg-[#050505]"
+                  className="absolute left-[-33px] top-1 h-4 w-4 border border-accent bg-void"
                   aria-hidden="true"
                 />
 

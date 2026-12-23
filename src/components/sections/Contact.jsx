@@ -8,7 +8,7 @@ import { siteConfig } from '../../data/siteConfig'
 
 export default function Contact() {
   return (
-    <section id="contact" className="border-t border-white/10 bg-[#050505]">
+    <section id="contact" className="border-t border-white/10 bg-void">
       <Container className="py-16 sm:py-24">
         <SectionHeading
           index="07"

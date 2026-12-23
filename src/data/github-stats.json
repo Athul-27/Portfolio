@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-23T11:17:16.333Z",
+  "login": "Athul-27",
+  "repoCount": 14,
+  "sourceRepoCount": 10,
+  "languages": [
+    {
+      "name": "Python",
+      "bytes": 20291468,
+      "percent": 79
+    },
+    {
+      "name": "HTML",
+      "bytes": 1987509,
+      "percent": 7.7
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 895913,
+      "percent": 3.5
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 709601,
+      "percent": 2.8
+    },
+    {
+      "name": "TeX",
+      "bytes": 529123,
+      "percent": 2.1
+    },
+    {
+      "name": "C",
+      "bytes": 518219,
+      "percent": 2
+    },
+    {
+      "name": "CSS",
+      "bytes": 490127,
+      "percent": 1.9
+    },
+    {
+      "name": "C++",
+      "bytes": 85980,
+      "percent": 0.3
+    }
+  ]
+}

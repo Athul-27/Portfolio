@@ -1,14 +1,97 @@
-import { useState, useMemo } from 'react'
-import { Menu, X, Download, Github, Linkedin } from 'lucide-react'
+import { useState, useMemo, useRef, useEffect } from 'react'
+import { Menu, X, Download, Github, Linkedin, Palette, Check } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Container from '../layout/Container'
 import Button from '../ui/Button'
 import { siteConfig } from '../../data/siteConfig'
 import { useActiveSection } from '../../lib/useActiveSection'
+import { useTheme } from '../../lib/useTheme'
+
+const THEME_OPTIONS = [
+  { id: 'dark-tech', label: 'Dark Tech', swatch: 'rgb(255, 75, 75)' },
+  { id: 'amber', label: 'Amber', swatch: 'rgb(255, 176, 32)' },
+  { id: 'indigo', label: 'Indigo', swatch: 'rgb(129, 140, 248)' },
+  { id: 'emerald', label: 'Emerald', swatch: 'rgb(52, 211, 153)' },
+]
+
+function ThemeSwitcher() {
+  const { theme, setTheme } = useTheme()
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Change theme"
+        aria-haspopup="true"
+        aria-expanded={open}
+        className={`flex items-center justify-center border p-2 transition-colors ${
+          open ? 'border-accent text-accent' : 'border-white/20 text-mut hover:border-accent hover:text-accent'
+        }`}
+      >
+        <Palette size={14} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.15 }}
+            className="absolute right-0 top-full z-50 mt-2 w-44 border border-white/10 bg-panel shadow-tech-lg"
+            role="menu"
+            aria-label="Theme"
+          >
+            {THEME_OPTIONS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={theme === t.id}
+                onClick={() => { setTheme(t.id); setOpen(false) }}
+                className={`flex w-full items-center gap-2 px-3 py-2 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                  theme === t.id ? 'bg-accent/10 text-accent' : 'text-mut hover:bg-white/5 hover:text-fg'
+                }`}
+              >
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: t.swatch }}
+                  aria-hidden="true"
+                />
+                <span className="flex-1 text-left">{'::'} {t.label}</span>
+                {theme === t.id && <Check size={12} aria-hidden="true" />}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const ids = useMemo(() => siteConfig.nav.map((n) => n.id), [])
   const active = useActiveSection(ids)
+  const { theme, setTheme } = useTheme()
 
   const go = (id) => {
     setOpen(false)
@@ -48,7 +131,8 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-2 md:flex">
+            <ThemeSwitcher />
             <Button
               as={siteConfig.links.resume ? 'a' : 'button'}
               href={siteConfig.links.resume || undefined}
@@ -90,6 +174,31 @@ export default function Navbar() {
                   </a>
                 </li>
               ))}
+              <li className="mt-2 border-t border-white/10 pt-3">
+                <span className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-dim">
+                  {'::'} theme
+                </span>
+                <div className="flex gap-2">
+                  {THEME_OPTIONS.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setTheme(t.id)}
+                      aria-label={`Switch to ${t.label} theme`}
+                      aria-pressed={theme === t.id}
+                      className={`flex h-8 w-8 items-center justify-center border transition-colors ${
+                        theme === t.id ? 'border-accent' : 'border-white/10 hover:border-white/30'
+                      }`}
+                    >
+                      <span
+                        className="h-3 w-3 rounded-full"
+                        style={{ backgroundColor: t.swatch }}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </li>
             </ul>
           </Container>
         </div>

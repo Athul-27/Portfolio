@@ -6,7 +6,7 @@ import { projects } from '../../data/projects'
 
 export default function Projects() {
   return (
-    <section id="projects" className="border-t border-white/10 bg-[#050505]">
+    <section id="projects" className="border-t border-white/10 bg-void">
       <Container className="py-16 sm:py-24">
         <SectionHeading
           index="04"

@@ -1,19 +1,87 @@
 :root{
-  --hex-void:#050505;
-  --hex-panel:#0e0e11;
-  --hex-card:#131318;
-  --hex-fg:#f6f4f2;
-  --hex-mut:#a8a8af;
-  --hex-dim:#5f5f67;
+  --hex-void:5 5 5;
+  --hex-panel:14 14 17;
+  --hex-card:19 19 24;
+  --hex-fg:246 244 242;
+  --hex-mut:168 168 175;
+  --hex-dim:95 95 103;
   --fs-sans:'Inter',system-ui,sans-serif;
   --fs-head:'Bricolage Grotesque',sans-serif;
   --fs-mono:'JetBrains Mono',monospace;
-  --hex-accent:#ff4b4b;
-  --hex-accent-1:#ffcc2a;
-  --hex-hero:#ff4b4b;
-  --hex-skill:#ff7d36;
-  --hex-exp:#ffa828;
-  --hex-proj:#ffcc2a;
-  --hex-cert:#8dff55;
-  --hex-edu:#26f2d5;
+  --hex-accent:255 75 75;
+  --hex-accent-1:255 204 42;
+  --hex-hero:255 75 75;
+  --hex-skill:255 125 54;
+  --hex-exp:255 168 40;
+  --hex-proj:255 204 42;
+  --hex-cert:141 255 85;
+  --hex-edu:38 242 213;
+}
+
+[data-theme="dark-tech"]{
+  --hex-void:5 5 5;
+  --hex-panel:14 14 17;
+  --hex-card:19 19 24;
+  --hex-fg:246 244 242;
+  --hex-mut:168 168 175;
+  --hex-dim:95 95 103;
+  --hex-accent:255 75 75;
+  --hex-accent-1:255 204 42;
+  --hex-hero:255 75 75;
+  --hex-skill:255 125 54;
+  --hex-exp:255 168 40;
+  --hex-proj:255 204 42;
+  --hex-cert:141 255 85;
+  --hex-edu:38 242 213;
+}
+
+[data-theme="amber"]{
+  --hex-void:10 8 0;
+  --hex-panel:20 16 10;
+  --hex-card:26 22 16;
+  --hex-fg:247 240 227;
+  --hex-mut:179 168 148;
+  --hex-dim:110 99 83;
+  --hex-accent:255 176 32;
+  --hex-accent-1:255 215 94;
+  --hex-hero:255 176 32;
+  --hex-skill:255 140 66;
+  --hex-exp:255 193 77;
+  --hex-proj:255 215 94;
+  --hex-cert:182 227 84;
+  --hex-edu:45 212 191;
+}
+
+[data-theme="indigo"]{
+  --hex-void:6 6 15;
+  --hex-panel:13 13 28;
+  --hex-card:18 18 31;
+  --hex-fg:238 240 250;
+  --hex-mut:162 166 196;
+  --hex-dim:86 90 120;
+  --hex-accent:129 140 248;
+  --hex-accent-1:196 181 253;
+  --hex-hero:129 140 248;
+  --hex-skill:167 139 250;
+  --hex-exp:147 197 253;
+  --hex-proj:196 181 253;
+  --hex-cert:110 231 183;
+  --hex-edu:34 211 238;
+}
+
+[data-theme="emerald"]{
+  --hex-void:4 10 6;
+  --hex-panel:10 20 16;
+  --hex-card:15 26 21;
+  --hex-fg:233 247 239;
+  --hex-mut:157 184 168;
+  --hex-dim:84 105 93;
+  --hex-accent:52 211 153;
+  --hex-accent-1:167 243 208;
+  --hex-hero:52 211 153;
+  --hex-skill:74 222 128;
+  --hex-exp:251 191 36;
+  --hex-proj:167 243 208;
+  --hex-cert:134 239 172;
+  --hex-edu:45 212 191;
 }

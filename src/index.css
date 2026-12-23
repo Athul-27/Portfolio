@@ -34,10 +34,10 @@
 
 @layer components {
   .monitor {
-    background-color: var(--hex-void);
+    background-color: rgb(var(--hex-void));
     background-image:
-      linear-gradient(to right, var(--hex-panel) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--hex-panel) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--hex-panel)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--hex-panel)) 1px, transparent 1px);
     background-size: 61px 61px;
   }
 
@@ -47,34 +47,34 @@
 
   .grid-row {
     background-image:
-      linear-gradient(var(--hex-panel) 1px, transparent 1px),
-      linear-gradient(90deg, var(--hex-panel) 1px, transparent 1px);
+      linear-gradient(rgb(var(--hex-panel)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--hex-panel)) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
   .pane-header {
-    background-color: var(--hex-panel);
-    border-bottom: 1px solid var(--hex-panel);
+    background-color: rgb(var(--hex-panel));
+    border-bottom: 1px solid rgb(var(--hex-panel));
     transition: border-color 0.2s ease;
   }
 
   .pane-content {
-    background-color: var(--hex-card);
+    background-color: rgb(var(--hex-card));
     transition: background-color 0.2s ease;
   }
 
   .pane-hover:hover {
-    border-color: var(--hex-accent);
-    box-shadow: inset 0 0 0 1px var(--hex-accent);
+    border-color: rgb(var(--hex-accent));
+    box-shadow: inset 0 0 0 1px rgb(var(--hex-accent));
   }
 
   .loading-bar {
-    background-image: linear-gradient(90deg, transparent, var(--hex-accent), transparent);
+    background-image: linear-gradient(90deg, transparent, rgb(var(--hex-accent)), transparent);
     animation: slide 1.2s infinite linear;
   }
 
   .glow {
-    box-shadow: 0 0 20px -5px var(--hex-accent);
+    box-shadow: 0 0 20px -5px rgb(var(--hex-accent));
   }
 
   .nav-link {
@@ -89,7 +89,7 @@
     right: 0;
     bottom: -4px;
     height: 2px;
-    background-color: var(--hex-accent);
+    background-color: rgb(var(--hex-accent));
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.25s ease;
@@ -101,30 +101,30 @@
   }
 
   .tech-tile {
-    border: 1px solid var(--hex-panel);
+    border: 1px solid rgb(var(--hex-panel));
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
 
   .tech-tile:hover {
     transform: translateY(-3px);
-    border-color: var(--hex-accent);
+    border-color: rgb(var(--hex-accent));
   }
 
-  .text-keyword { color: var(--hex-fg); }
-  .text-string  { color: var(--hex-accent-1); }
-  .text-comment { color: var(--hex-dim); }
+  .text-keyword { color: rgb(var(--hex-fg)); }
+  .text-string  { color: rgb(var(--hex-accent-1)); }
+  .text-comment { color: rgb(var(--hex-dim)); }
 
   .theme-dot {
     display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 9999px;
-    background-color: var(--hex-accent);
+    background-color: rgb(var(--hex-accent));
     animation: pulse 1.4s infinite both;
   }
 
   .window-bar {
-    border-bottom: 1px solid var(--hex-panel);
+    border-bottom: 1px solid rgb(var(--hex-panel));
   }
 }
 
@@ -149,7 +149,7 @@
 @keyframes pulse {
   0% {
     opacity: 1;
-    box-shadow: 0 0 0 0 var(--hex-accent);
+    box-shadow: 0 0 0 0 rgb(var(--hex-accent));
   }
   70% {
     opacity: 0.6;
