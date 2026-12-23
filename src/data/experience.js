@@ -3,6 +3,7 @@ export const experience = [
     role: 'Associate Software Engineer',
     org: 'NSP, Bengaluru',
     period: 'Nov 2026 – Present',
+    current: true,
     summary:
       'Building and contributing to production-grade applications with a focus on secure backend services and modern frontends, alongside an AI-driven access-control system.',
     highlights: [

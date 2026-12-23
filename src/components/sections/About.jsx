@@ -6,10 +6,11 @@ import { siteConfig } from '../../data/siteConfig'
 
 const focus = ['Software Engineering', 'Full-Stack', 'AI / ML', 'Backend APIs']
 const bootChars = [
-  { k: 'id', v: siteConfig.name },
+  { k: 'name', v: siteConfig.name },
   { k: 'role', v: siteConfig.designation },
-  { k: 'focus', v: focus.slice(0, 2).join(', ') },
   { k: 'education', v: 'MCA — VIT (2024–2026)' },
+  { k: 'location', v: 'Bengaluru, India' },
+  { k: 'focus', v: focus.slice(0, 2).join(', ') },
 ]
 
 export default function About() {

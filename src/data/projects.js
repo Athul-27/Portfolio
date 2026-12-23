@@ -1,6 +1,7 @@
 export const projects = [
   {
     id: 'deepfake',
+    category: 'AI-ML',
     title: 'Cross-Lingual Audio Deepfake Detection',
     subtitle: 'Using Vision Transformers',
 
@@ -17,6 +18,7 @@ export const projects = [
   },
   {
     id: 'fairness',
+    category: 'AI-ML',
     title: 'Adaptive Fairness for Skin Cancer Diagnosis',
     subtitle: 'RAFA-FL · Real-Time Federated Learning',
 
@@ -33,6 +35,7 @@ export const projects = [
   },
   {
     id: 'iot',
+    category: 'AI-ML',
     title: 'Network Anomaly Detection in IoT',
     subtitle: 'Distill-TCN · Knowledge-Distilled TCN',
 
@@ -49,6 +52,7 @@ export const projects = [
   },
   {
     id: 'hrms',
+    category: 'FULL-STACK',
     title: 'Full-Stack HR Management System',
     subtitle: 'Role-based Human Resource Platform',
 

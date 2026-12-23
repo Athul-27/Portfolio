@@ -22,7 +22,7 @@ export default function Education() {
                     {'::'} {ed.period}
                   </span>
                   <span className="border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-fg">
-                    CGPA: {ed.result}
+                    {ed.result}
                   </span>
                 </div>
                 <h3 className="mt-4 font-heading text-xl font-bold text-fg">

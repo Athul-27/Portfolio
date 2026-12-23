@@ -1,15 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
-export const THEMES = ['matrix', 'dark-tech', 'amber', 'indigo', 'emerald']
-export const DEFAULT_THEME = 'matrix'
+export const THEMES = ['emerald', 'matrix', 'dark-tech', 'amber', 'indigo']
+export const DEFAULT_THEME = 'emerald'
 export const STORAGE_KEY = 'portfolio-theme'
 
 const VOID_RGB = {
+  emerald: '6,18,13',
   matrix: '1,27,21',
   'dark-tech': '5,5,5',
   amber: '10,8,0',
   indigo: '6,6,15',
-  emerald: '4,10,6',
 }
 
 const ThemeContext = createContext(null)

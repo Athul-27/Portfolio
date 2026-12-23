@@ -27,14 +27,28 @@ export default function Experience() {
             <Reveal key={i} delay={i * 0.08}>
               <article className="relative pb-10 last:pb-0">
                 <div
-                  className="absolute left-[-33px] top-1 h-4 w-4 border border-accent bg-void"
+                  className={`absolute left-[-33px] top-1 h-4 w-4 border border-accent ${
+                    item.current ? 'bg-accent' : 'bg-void'
+                  }`}
                   aria-hidden="true"
                 />
+                {item.current && (
+                  <span
+                    className="absolute left-[-38px] top-[-4px] h-7 w-7 border border-accent/30"
+                    aria-hidden="true"
+                  />
+                )}
 
                 <div className="border border-white/10 bg-card p-5 sm:p-6 hover:border-accent/40 transition-colors">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-mono text-base font-semibold text-fg">
+                    <h3 className="flex flex-wrap items-center gap-2 font-mono text-base font-semibold text-fg">
                       {item.role}
+                      {item.current && (
+                        <span className="inline-flex items-center gap-1.5 border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-normal uppercase tracking-widest text-accent">
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                          Current
+                        </span>
+                      )}
                     </h3>
                     {(item.org || item.period) && (
                       <p className="font-mono text-[11px] uppercase tracking-wider text-mut">

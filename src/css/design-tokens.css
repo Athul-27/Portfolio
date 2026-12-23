@@ -1,21 +1,21 @@
 :root{
-  --hex-void:1 27 21;
-  --hex-panel:6 36 28;
-  --hex-card:10 46 36;
-  --hex-fg:224 246 222;
-  --hex-mut:140 176 148;
-  --hex-dim:116 160 127;
+  --hex-void:6 18 13;
+  --hex-panel:10 26 19;
+  --hex-card:14 33 26;
+  --hex-fg:232 240 234;
+  --hex-mut:145 163 151;
+  --hex-dim:124 145 131;
   --fs-sans:'Inter',system-ui,sans-serif;
   --fs-head:'Bricolage Grotesque',sans-serif;
   --fs-mono:'JetBrains Mono',monospace;
-  --hex-accent:101 205 85;
-  --hex-accent-1:125 238 100;
-  --hex-hero:125 238 100;
-  --hex-skill:59 126 54;
-  --hex-exp:73 148 67;
-  --hex-proj:101 205 85;
-  --hex-cert:163 238 138;
-  --hex-edu:87 184 148;
+  --hex-accent:52 211 153;
+  --hex-accent-1:110 231 160;
+  --hex-hero:110 231 160;
+  --hex-skill:16 185 129;
+  --hex-exp:45 212 191;
+  --hex-proj:52 211 153;
+  --hex-cert:110 231 160;
+  --hex-edu:167 243 208;
 }
 
 [data-theme="matrix"]{
@@ -87,18 +87,18 @@
 }
 
 [data-theme="emerald"]{
-  --hex-void:4 10 6;
-  --hex-panel:10 20 16;
-  --hex-card:15 26 21;
-  --hex-fg:233 247 239;
-  --hex-mut:157 184 168;
-  --hex-dim:84 105 93;
+  --hex-void:6 18 13;
+  --hex-panel:10 26 19;
+  --hex-card:14 33 26;
+  --hex-fg:232 240 234;
+  --hex-mut:145 163 151;
+  --hex-dim:124 145 131;
   --hex-accent:52 211 153;
-  --hex-accent-1:167 243 208;
-  --hex-hero:52 211 153;
-  --hex-skill:74 222 128;
-  --hex-exp:251 191 36;
-  --hex-proj:167 243 208;
-  --hex-cert:134 239 172;
-  --hex-edu:45 212 191;
+  --hex-accent-1:110 231 160;
+  --hex-hero:110 231 160;
+  --hex-skill:16 185 129;
+  --hex-exp:45 212 191;
+  --hex-proj:52 211 153;
+  --hex-cert:110 231 160;
+  --hex-edu:167 243 208;
 }

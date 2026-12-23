@@ -8,11 +8,11 @@ import { useActiveSection } from '../../lib/useActiveSection'
 import { useTheme } from '../../lib/useTheme'
 
 const THEME_OPTIONS = [
+  { id: 'emerald', label: 'Emerald', swatch: 'rgb(52, 211, 153)' },
   { id: 'matrix', label: 'Matrix Green', swatch: 'rgb(101, 205, 85)' },
   { id: 'dark-tech', label: 'Dark Tech', swatch: 'rgb(255, 75, 75)' },
   { id: 'amber', label: 'Amber', swatch: 'rgb(255, 176, 32)' },
   { id: 'indigo', label: 'Indigo', swatch: 'rgb(129, 140, 248)' },
-  { id: 'emerald', label: 'Emerald', swatch: 'rgb(52, 211, 153)' },
 ]
 
 function ThemeSwitcher() {
@@ -140,7 +140,7 @@ export default function Navbar() {
               variant="secondary"
               disabled={!siteConfig.links.resume}
               {...(siteConfig.links.resume
-                ? { download: true, external: true }
+                ? { download: true }
                 : { title: 'Resume — coming soon' })}
             >
               <Download size={14} />

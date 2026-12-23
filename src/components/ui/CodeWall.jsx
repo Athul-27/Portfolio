@@ -88,7 +88,8 @@ export default function CodeWall({ className = '' }) {
           if (k === 0) {
             ctx.fillStyle = `rgba(${hr},${hg},${hb},0.95)`
           } else {
-            const alpha = 0.55 * (1 - k / TAIL_ROWS)
+            const flicker = 0.72 + 0.28 * ((Math.abs(seed + row * 37) % 13) / 13)
+            const alpha = 0.55 * (1 - k / TAIL_ROWS) * flicker
             if (alpha <= 0.02) continue
             ctx.fillStyle = `rgba(${ar},${ag},${ab},${alpha.toFixed(3)})`
           }
@@ -120,8 +121,9 @@ export default function CodeWall({ className = '' }) {
       canvas.height = Math.floor(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const count = Math.max(1, Math.ceil(width / COL_W))
-      columns = Array.from({ length: count }, (_, i) => makeColumn(i * COL_W + 3, true))
+      const colW = width < 640 ? COL_W * 2 : COL_W
+      const count = Math.max(1, Math.ceil(width / colW))
+      columns = Array.from({ length: count }, (_, i) => makeColumn(i * colW + 3, true))
 
       if (reduce) draw()
     }
@@ -158,7 +160,7 @@ export default function CodeWall({ className = '' }) {
   }, [reduce])
 
   return (
-    <div ref={containerRef} className={`absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
+    <div ref={containerRef} className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   )
