@@ -18,10 +18,10 @@ export const projects = [
   {
     id: 'fairness',
     title: 'Adaptive Fairness for Skin Cancer Diagnosis',
-    subtitle: 'Real-Time Fairness in Federated Learning',
+    subtitle: 'RAFA-FL · Real-Time Federated Learning',
 
     blurb:
-      'A federated learning framework for fair skin cancer diagnosis across diverse skin tones, with privacy-preserving distributed training.',
+      'RAFA-FL is a federated learning framework for fair skin cancer diagnosis across diverse skin tones, with privacy-preserving distributed training and real-time inference optimized for edge devices.',
     bullets: [
       'Implemented EfficientNet-B0 with the Flower federated framework.',
       'Focused on fairness across diverse skin tones.',
@@ -34,10 +34,10 @@ export const projects = [
   {
     id: 'iot',
     title: 'Network Anomaly Detection in IoT',
-    subtitle: 'Knowledge-Distilled Temporal Convolutional Networks',
+    subtitle: 'Distill-TCN · Knowledge-Distilled TCN',
 
     blurb:
-      'A lightweight IoT intrusion detection system that shrinks the model with knowledge distillation while keeping strong accuracy.',
+      'Distill-TCN is a lightweight IoT intrusion detection system that compresses the model with knowledge distillation on temporal convolutional networks while keeping strong accuracy.',
     bullets: [
       'Built on the IoT-23 intrusion detection dataset.',
       'Reduced model size from 2.0 MB to 0.5 MB via knowledge distillation.',
