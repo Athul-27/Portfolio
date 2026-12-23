@@ -8,6 +8,7 @@ import { useActiveSection } from '../../lib/useActiveSection'
 import { useTheme } from '../../lib/useTheme'
 
 const THEME_OPTIONS = [
+  { id: 'matrix', label: 'Matrix Green', swatch: 'rgb(101, 205, 85)' },
   { id: 'dark-tech', label: 'Dark Tech', swatch: 'rgb(255, 75, 75)' },
   { id: 'amber', label: 'Amber', swatch: 'rgb(255, 176, 32)' },
   { id: 'indigo', label: 'Indigo', swatch: 'rgb(129, 140, 248)' },
