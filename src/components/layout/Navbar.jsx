@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { Menu, X, Download, Github, Linkedin, Palette, Check } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import Container from '../layout/Container'
 import Button from '../ui/Button'
 import { siteConfig } from '../../data/siteConfig'
@@ -85,11 +85,12 @@ export default function Navbar() {
   const ids = useMemo(() => siteConfig.nav.map((n) => n.id), [])
   const active = useActiveSection(ids)
   const { theme, setTheme } = useTheme()
+  const reduce = useReducedMotion()
 
   const go = (id) => {
     setOpen(false)
     const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
   }
 
   return (
@@ -118,7 +119,14 @@ export default function Navbar() {
                   }`}
                   aria-current={active === item.id ? 'true' : undefined}
                 >
-                  {'::'}{item.label}
+                  <span className="relative">{'::'}{item.label}</span>
+                  <span
+                    className="absolute bottom-0 left-0 h-0.5 w-0 bg-[var(--hex-accent)] nav-underline"
+                    style={{
+                      transition: reduce ? 'none' : 'transform 0.3s ease',
+                      transform: reduce ? 'scaleX(1)' : 'scaleX(0)',
+                    }}
+                  />
                 </a>
               </li>
             ))}

@@ -13,6 +13,13 @@ export default function SectionHeading({ index, title, subtitle }) {
       {subtitle && (
         <p className="mt-3 max-w-2xl text-sm text-mut sm:text-base">{subtitle}</p>
       )}
+      <motion.span
+        className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--hex-accent)] transition-transform duration-700 ease-out transform-origin-0_0"
+        style={{ transform: 'scaleX(0)' }}
+        whileInView={{ transform: 'scaleX(1)' }}
+        viewport={{ once: true, amount: 0.2 }}
+        role="presentation"
+      />
     </div>
   )
 }

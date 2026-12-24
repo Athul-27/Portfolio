@@ -14,8 +14,12 @@ export default function Hero() {
     if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
   }
 
-  const fade = (delay = 0) =>
-    reduce ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] } }
+  const entry = {
+    label: { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+    name: { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 } },
+    tagline: { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.16 } },
+    cta: { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.32 } },
+  }
 
   return (
     <section id="home" className="relative overflow-hidden">
@@ -26,20 +30,32 @@ export default function Hero() {
       <Container className="relative z-10">
         <div className="flex min-h-[70vh] flex-col justify-center py-24 sm:py-28">
           <div className="max-w-2xl">
-            <motion.p {...fade(0)} className="font-mono text-[11px] uppercase tracking-widest text-mut">
+            <motion.p
+              className="font-mono text-[11px] uppercase tracking-widest text-mut"
+              animate={entry.label}
+            >
               {'//'} Athul.S — SYSTEM.OUT
-              <span className="ml-2 inline-block h-[10px] w-[10px] animate-pulse bg-accent align-middle" />
+              <span className="ml-2 inline-block h-[10px] w-[10px] animate-pulse bg-accent align-middle" aria-hidden="true" />
             </motion.p>
 
-            <motion.h1 {...fade(0.08)} className="mt-4 font-heading text-6xl leading-[0.9] tracking-wide text-fg sm:text-7xl lg:text-8xl">
+            <motion.h1
+              className="mt-4 font-heading text-6xl leading-[0.9] tracking-wide text-fg sm:text-7xl lg:text-8xl"
+              animate={entry.name}
+            >
               {siteConfig.name.replace(' ', ' ').toUpperCase()}
             </motion.h1>
 
-            <motion.p {...fade(0.16)} className="mt-3 max-w-lg font-mono text-xs text-mut sm:text-sm">
+            <motion.p
+              className="mt-3 max-w-lg font-mono text-xs text-mut sm:text-sm"
+              animate={entry.tagline}
+            >
               {siteConfig.tagline}
             </motion.p>
 
-            <motion.div {...fade(0.32)} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div
+              className="mt-8 flex flex-wrap items-center gap-3"
+              animate={entry.cta}
+            >
               <Button variant="primary" onClick={() => go('projects')}>
                 <ArrowRight size={16} />
                 View Projects

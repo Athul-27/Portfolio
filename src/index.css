@@ -40,3 +40,12 @@
     background-size: 32px 32px;
   }
 }
+
+.nav-underline {
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-underline:hover,
+.nav-underline:focus-visible {
+  transform: scaleX(1) !important;
+}

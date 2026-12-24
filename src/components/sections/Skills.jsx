@@ -5,6 +5,7 @@ import { skills } from '../../data/skills'
 import { siteConfig } from '../../data/siteConfig'
 import { ExternalLink } from 'lucide-react'
 import githubStats from '../../data/github-stats.json'
+import { motion } from 'framer-motion'
 
 // Ordered theme tokens for the language segments. accent-1 is a CSS variable
 // (--hex-accent-1) but not a registered Tailwind color, so it is referenced
@@ -73,14 +74,21 @@ export default function Skills() {
               languages across my public repositories
             </div>
             <div className="flex h-2.5 w-full overflow-hidden bg-white/10">
-              {languages.map((lang, i) => (
-                <div
-                  key={lang.name}
-                  className={`${LANG_COLORS[i % LANG_COLORS.length]} h-full`}
-                  style={{ width: `${lang.percent}%`, minWidth: '3px' }}
-                  title={`${lang.name}: ${lang.percent}%`}
-                />
-              ))}
+{languages.map((lang, i) => (
+                  <motion.div
+                    key={lang.name}
+                    className={`${LANG_COLORS[i % LANG_COLORS.length]} h-full`}
+                    style={{ width: 0 }}
+                    title={`${lang.name}: ${lang.percent}%`}
+                    whileInView={{ width: `${lang.percent}%` }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{
+                      duration: 0.5,
+                      ease: 'power1.out',
+                      delay: i * 0.08,
+                    }}
+                  />
+                ))}
             </div>
 
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
