@@ -66,7 +66,8 @@ uppercase tracking-widest`) are the dominant label style.
   card in About.
 - **Generated project SVGs** — `src/components/ui/ProjectVisual.jsx` renders
   deterministic inline SVGs per project id (spectrogram, federated diagram,
-  anomaly plot, dashboard; lattice fallback) from a seeded PRNG — no image
+  anomaly plot, dashboard, approval flow, P2P mesh, cube scan, gallery grid,
+  extraction stack; lattice fallback) from a seeded PRNG — no image
   assets.
 - **Grid utility** — `src/index.css` defines `.grid-row` (32px grid) for use as
   a section texture; the Contact card uses it as a backdrop.

@@ -11,7 +11,7 @@ export default function Projects() {
         <SectionHeading
           index="04"
           title="Projects"
-          subtitle="A mix of AI/ML research systems and full-stack engineering builds."
+          subtitle="AI/ML research systems, full-stack builds, and developer tooling."
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
