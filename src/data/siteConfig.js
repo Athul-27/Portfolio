@@ -9,7 +9,7 @@ export const siteConfig = {
   links: {
     github: 'https://github.com/Athul-27',
     linkedin: 'https://www.linkedin.com/in/athul-s-0b42bb226',
-    resume: 'https://drive.google.com/uc?export=download&id=1bTv1OpsGmAxWHPJoEgH_ZBKYSvT5dYsc',
+    resume: 'https://drive.google.com/file/d/1bTv1OpsGmAxWHPJoEgH_ZBKYSvT5dYsc/view?usp=sharing',
   },
 
   nav: [

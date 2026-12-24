@@ -157,7 +157,7 @@ export default function Navbar() {
               variant="secondary"
               disabled={!siteConfig.links.resume}
               {...(siteConfig.links.resume
-                ? { download: true }
+                ? { external: true }
                 : { title: 'Resume — coming soon' })}
             >
               <Download size={14} />

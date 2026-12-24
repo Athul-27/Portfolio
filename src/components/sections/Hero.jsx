@@ -79,7 +79,7 @@ export default function Hero() {
                 href={siteConfig.links.resume || undefined}
                 variant="secondary"
                 disabled={!siteConfig.links.resume}
-                {...(siteConfig.links.resume ? { download: true } : { title: 'Resume — coming soon' })}
+                {...(siteConfig.links.resume ? { external: true } : { title: 'Resume — coming soon' })}
               >
                 <Download size={16} />
                 Resume

@@ -51,10 +51,10 @@ All content lives in `src/data/` — no component edits needed for copy changes.
   `certifications.js` — section data.
 - `codeWallSnippets.js` — code fragments drawn by the hero code wall.
 
-`links.resume` is currently a direct Google Drive PDF download URL. If a link
-is left empty, the Resume/social controls render as disabled "coming soon"
-buttons instead of broken anchors. Project `repo`/`demo` URLs live in
-`projects.js`.
+`links.resume` is currently a Google Drive `/view` link that opens the PDF in
+Drive's viewer in a new tab. If a link is left empty, the Resume/social
+controls render as disabled "coming soon" buttons instead of broken anchors.
+Project `repo`/`demo` URLs live in `projects.js`.
 
 ## Themes
 
