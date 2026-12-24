@@ -1,3 +1,5 @@
+import { forwardRef } from 'react'
+
 const W = 320
 const H = 128
 
@@ -195,10 +197,10 @@ const VISUALS = {
   hrms: Dashboard,
 }
 
-export default function ProjectVisual({ id }) {
+const ProjectVisual = forwardRef(function ProjectVisual({ id }, ref) {
   const Visual = VISUALS[id] || Lattice
   return (
-    <div className="relative h-full w-full bg-void/40 text-accent">
+    <div ref={ref} className="relative h-full w-full bg-void/40 text-accent">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid meet"
@@ -210,4 +212,6 @@ export default function ProjectVisual({ id }) {
       </svg>
     </div>
   )
-}
+})
+
+export default ProjectVisual

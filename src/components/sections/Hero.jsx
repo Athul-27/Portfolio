@@ -21,6 +21,8 @@ export default function Hero() {
     cta: { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.32 } },
   }
 
+  const mp = (key) => (reduce ? {} : entry[key])
+
   return (
     <section id="home" className="relative overflow-hidden">
       <CodeWall />
@@ -32,7 +34,7 @@ export default function Hero() {
           <div className="max-w-2xl">
             <motion.p
               className="font-mono text-[11px] uppercase tracking-widest text-mut"
-              animate={entry.label}
+              {...mp('label')}
             >
               {'//'} Athul.S — SYSTEM.OUT
               <span className="ml-2 inline-block h-[10px] w-[10px] animate-pulse bg-accent align-middle" aria-hidden="true" />
@@ -40,21 +42,21 @@ export default function Hero() {
 
             <motion.h1
               className="mt-4 font-heading text-6xl leading-[0.9] tracking-wide text-fg sm:text-7xl lg:text-8xl"
-              animate={entry.name}
+              {...mp('name')}
             >
               {siteConfig.name.replace(' ', ' ').toUpperCase()}
             </motion.h1>
 
             <motion.p
               className="mt-3 max-w-lg font-mono text-xs text-mut sm:text-sm"
-              animate={entry.tagline}
+              {...mp('tagline')}
             >
               {siteConfig.tagline}
             </motion.p>
 
             <motion.div
               className="mt-8 flex flex-wrap items-center gap-3"
-              animate={entry.cta}
+              {...mp('cta')}
             >
               <Button variant="primary" onClick={() => go('projects')}>
                 <ArrowRight size={16} />

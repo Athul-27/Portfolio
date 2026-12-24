@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import Reveal from '../ui/Reveal'
 import Tag from '../ui/Tag'
 import ProjectVisual from '../ui/ProjectVisual'
@@ -29,8 +30,8 @@ export default function ProjectCard({ project, number }) {
   const category = project.category || ''
   const reduce = useReducedMotion()
 
-  const cardRef = React.useRef(null)
-  const visualRef = React.useRef(null)
+  const cardRef = useRef(null)
+  const visualRef = useRef(null)
 
   const handlePointerMove = (e) => {
     if (reduce) return
@@ -57,7 +58,7 @@ export default function ProjectCard({ project, number }) {
   return (
     <Reveal className="relative h-full overflow-hidden">
       <article
-        className="group relative flex h-full flex-col overflow-hidden border border-white/10 bg-card transition-colors"
+        className="group relative flex h-full flex-col overflow-hidden border border-white/10 bg-card transition-all duration-200 hover:scale-[1.015] hover:shadow-tech-lg hover:z-10 motion-reduce:transition-none motion-reduce:hover:scale-100"
         ref={cardRef}
         onPointerMove={handlePointerMove}
         onMouseLeave={handleMouseLeave}
@@ -98,11 +99,6 @@ export default function ProjectCard({ project, number }) {
             </div>
           )}
         </div>
-
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:shadow-tech-lg transition-opacity duration-200"
-          aria-hidden="true"
-        />
       </article>
     </Reveal>
   )

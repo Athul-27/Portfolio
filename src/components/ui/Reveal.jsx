@@ -7,33 +7,47 @@ export default function Reveal({ children, delay = 0, y = 10, variant = 'fade-ri
     return <div className={className}>{children}</div>
   }
 
-  const baseTransition = {
-    duration: 0.4,
-    delay,
-    ease: [0.22, 1, 0.36, 1],
+  const scaledDelay = typeof window !== 'undefined' && window.innerWidth < 640 ? delay * 0.75 : delay
+
+  const viewport = { once: true, amount: 0.1 }
+  const transition = { duration: 0.4, delay: scaledDelay, ease: [0.22, 1, 0.36, 1] }
+
+  const variants = {
+    'fade-rise': (
+      <motion.div
+        className={className}
+        initial={{ opacity: 0, y }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={viewport}
+        transition={transition}
+      >
+        {children}
+      </motion.div>
+    ),
+    'slide-up': (
+      <div className={`${className} overflow-hidden`}>
+        <motion.div
+          initial={{ y: '100%' }}
+          whileInView={{ y: 0 }}
+          viewport={viewport}
+          transition={transition}
+        >
+          {children}
+        </motion.div>
+      </div>
+    ),
+    'scale-in': (
+      <motion.div
+        className={className}
+        initial={{ opacity: 0, scale: 0.96 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={viewport}
+        transition={transition}
+      >
+        {children}
+      </motion.div>
+    ),
   }
 
-  const variantAnimation = {
-    'fade-rise': { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 } },
-    slideUp: {
-      initial: { opacity: 0, y: 20, scale: 0.95 },
-      whileInView: { opacity: 1, y: 0, scale: 1 },
-    },
-    scaleIn: {
-      initial: { opacity: 0, scale: 0.96 },
-      whileInView: { opacity: 1, scale: 1 },
-    },
-  }[variant]
-
-  return (
-    <motion.div
-      className={className}
-      initial={variantAnimation.initial}
-      whileInView={variantAnimation.whileInView}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={baseTransition}
-    >
-      {children}
-    </motion.div>
-  )
+  return variants[variant] || variants['fade-rise']
 }

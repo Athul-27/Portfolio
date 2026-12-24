@@ -1,6 +1,12 @@
+import { motion, useReducedMotion } from 'framer-motion'
+
 export default function SectionHeading({ index, title, subtitle }) {
+  const reduce = useReducedMotion()
+  const underlineClasses =
+    'absolute bottom-0 left-0 right-0 h-0.5 bg-[rgb(var(--hex-accent))] origin-left'
+
   return (
-    <div className="mb-10 sm:mb-14">
+    <div className="mb-10 sm:mb-14 relative">
       <div className="mb-4 flex items-center gap-3">
         <span className="font-mono text-sm tracking-wide text-accent sm:text-base">
           {'//'} {index}.md
@@ -13,13 +19,18 @@ export default function SectionHeading({ index, title, subtitle }) {
       {subtitle && (
         <p className="mt-3 max-w-2xl text-sm text-mut sm:text-base">{subtitle}</p>
       )}
-      <motion.span
-        className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--hex-accent)] transition-transform duration-700 ease-out transform-origin-0_0"
-        style={{ transform: 'scaleX(0)' }}
-        whileInView={{ transform: 'scaleX(1)' }}
-        viewport={{ once: true, amount: 0.2 }}
-        role="presentation"
-      />
+      {reduce ? (
+        <span className={underlineClasses} aria-hidden="true" />
+      ) : (
+        <motion.span
+          className={underlineClasses}
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden="true"
+        />
+      )}
     </div>
   )
 }

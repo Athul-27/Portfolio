@@ -5,7 +5,7 @@ import { skills } from '../../data/skills'
 import { siteConfig } from '../../data/siteConfig'
 import { ExternalLink } from 'lucide-react'
 import githubStats from '../../data/github-stats.json'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 // Ordered theme tokens for the language segments. accent-1 is a CSS variable
 // (--hex-accent-1) but not a registered Tailwind color, so it is referenced
@@ -22,6 +22,7 @@ const LANG_COLORS = [
 ]
 
 export default function Skills() {
+  const reduce = useReducedMotion()
   const { repoCount, sourceRepoCount, login, languages } = githubStats
   const topLanguages = languages.slice(0, 6)
 
@@ -75,19 +76,28 @@ export default function Skills() {
             </div>
             <div className="flex h-2.5 w-full overflow-hidden bg-white/10">
 {languages.map((lang, i) => (
-                  <motion.div
-                    key={lang.name}
-                    className={`${LANG_COLORS[i % LANG_COLORS.length]} h-full`}
-                    style={{ width: 0 }}
-                    title={`${lang.name}: ${lang.percent}%`}
-                    whileInView={{ width: `${lang.percent}%` }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{
-                      duration: 0.5,
-                      ease: 'power1.out',
-                      delay: i * 0.08,
-                    }}
-                  />
+                  reduce ? (
+                    <div
+                      key={lang.name}
+                      className={`${LANG_COLORS[i % LANG_COLORS.length]} h-full`}
+                      style={{ width: `${lang.percent}%`, minWidth: '3px' }}
+                      title={`${lang.name}: ${lang.percent}%`}
+                    />
+                  ) : (
+                    <motion.div
+                      key={lang.name}
+                      className={`${LANG_COLORS[i % LANG_COLORS.length]} h-full`}
+                      style={{ width: 0, minWidth: '3px' }}
+                      title={`${lang.name}: ${lang.percent}%`}
+                      whileInView={{ width: `${lang.percent}%` }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{
+                        duration: 0.5,
+                        ease: 'power1.out',
+                        delay: i * 0.08,
+                      }}
+                    />
+                  )
                 ))}
             </div>
 

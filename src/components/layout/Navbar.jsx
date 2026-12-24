@@ -114,14 +114,14 @@ export default function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => { e.preventDefault(); go(item.id) }}
-                  className={`font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`relative font-mono text-xs uppercase tracking-wider transition-colors ${
                     active === item.id ? 'text-accent' : 'text-mut hover:text-fg'
                   }`}
                   aria-current={active === item.id ? 'true' : undefined}
                 >
                   <span className="relative">{'::'}{item.label}</span>
                   <span
-                    className="absolute bottom-0 left-0 h-0.5 w-0 bg-[var(--hex-accent)] nav-underline"
+                    className="absolute bottom-0 left-0 h-0.5 w-full bg-[rgb(var(--hex-accent))] nav-underline"
                     style={{
                       transition: reduce ? 'none' : 'transform 0.3s ease',
                       transform: reduce ? 'scaleX(1)' : 'scaleX(0)',
