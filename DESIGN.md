@@ -1,99 +1,154 @@
 # Portfolio — Design Specification
 
 Personal portfolio for **Athul S — Associate Software Engineer**.
+A dark terminal / oscilloscope aesthetic: near-black green-tinted surfaces,
+emerald accents, monospace chrome, and an animated code-wall hero. Personality
+without gimmick.
 
-A modern, hireable developer portfolio with **pixel / Minecraft-flavored accents**
-and a **comic / graphic-novel color treatment**: a clean editorial layout with
-blocky, tactile detailing on top. Personality without gimmick.
+See `THEMES.md` for the token mechanism and how to switch palettes.
 
 ---
 
-## 1. Theme (current)
+## 1. Theme (current: emerald)
 
-**Anime / comic (graphic-novel).** Light paper base, bold ink outlines, manga
-speed-lines, halftone dots, and a comic display face. (See `THEMES.md` to switch
-between plain / pixel-Minecraft / anime-comic.)
+Default theme **emerald**. All colors are CSS variables in
+`src/css/design-tokens.css` — the `:root` block below, mirrored by an explicit
+`[data-theme="emerald"]` block. Values are space-separated RGB triples
+consumed by Tailwind as `rgb(var(--hex-*) / <alpha-value>)`.
 
-### Color tokens
-Defined in `tailwind.config.js` under `theme.extend.colors`:
+### Color tokens (`:root` / emerald)
 
-| Token | Value | Use |
-|---|---|---|
-| `paper` | `#F4F1EA` | Page background |
-| `surface` | `#FFFFFF` | Cards, buttons, panels |
-| `ink` | `#15151A` | Text + all borders (the "comic ink") |
-| `muted` | `#5B5B63` | Secondary text |
-| `comic-red` | `#E23A3A` | Primary accent (CTAs, hero, highlights) |
-| `comic-blue` | `#2F5BEA` | Secondary accent |
-| `comic-yellow` | `#F5C518` | Tertiary accent / emphasis surfaces |
-| `comic-green` | `#3FA14D` | Project accent |
-| `comic-pink` | `#FF4FA3` | Anime accent (badge, starburst) |
+| Token | RGB | Hex | Use |
+|---|---|---|---|
+| `--hex-void` | `6 18 13` | `#06120D` | Page background |
+| `--hex-panel` | `10 26 19` | `#0A1A13` | Navbar/panel surfaces, grid lines |
+| `--hex-card` | `14 33 26` | `#0E211A` | Cards, tiles |
+| `--hex-fg` | `232 240 234` | `#E8F0EA` | Primary text |
+| `--hex-mut` | `145 163 151` | `#91A397` | Secondary text |
+| `--hex-dim` | `124 145 131` | `#7C9183` | Tertiary text, code comments |
+| `--hex-accent` | `52 211 153` | `#34D399` | Primary accent (CTAs, focus, highlights) |
+| `--hex-accent-1` | `110 231 160` | `#6EE7A0` | Highlight accent (code-wall heads, strings) |
+| `--hex-hero` | `110 231 160` | `#6EE7A0` | Hero accent |
+| `--hex-skill` | `16 185 129` | `#10B981` | Skills / language bars |
+| `--hex-exp` | `45 212 191` | `#2DD4BF` | Experience accent |
+| `--hex-proj` | `52 211 153` | `#34D399` | Projects accent |
+| `--hex-cert` | `110 231 160` | `#6EE7A0` | Certifications accent |
+| `--hex-edu` | `167 243 208` | `#A7F3D0` | Education accent |
 
-### Comic styling rules
-- Hard **2px ink borders** (`border-2 border-ink`) on every card, button, chip.
-- Solid **offset shadow** instead of soft blur: `shadow-comic` = `5px 5px 0 0 ink`.
-  - `shadow-comic-sm` = 3px, `shadow-comic-lg` = 8px.
-- Flat fills, color used as a "spot color" highlight — **no big gradients**.
-- **Halftone** dots, **speed-line** rays (`speed-rays`), diagonal comic lines, and
-  an ink text-outline (`.comic-stroke`) for manga lettering pop.
-- Buttons "press" into their shadow on `:active` (`.comic-press`).
-- Cards **lift** toward their shadow on hover (`.card-lift`).
+Surfaces use thin `border-white/10` hairlines and ring-style shadows
+(`shadow-tech-sm` / `shadow-tech` / `shadow-tech-lg` in `tailwind.config.js`:
+`0 0 0 1px rgba(255,255,255,.06–.1)`), not drop shadows. Accents also drive
+`:selection`, `:focus-visible` rings, and `::after` underlines on nav links.
 
 ### Typography
-| Role | Font | Notes |
-|---|---|---|
-| Display / logo / indices | **Bangers** | Decorative comic face — logo `ATHUL.`, hero name, `// 01` indices, kickers, panel numbers. Never body text. |
-| Headings | **Bricolage Grotesque** | Bold, editorial energy. |
-| Body | **Inter** | Legibility and accessibility. |
 
-Loaded via Google Fonts in `index.html`.
+Loaded **self-hosted via @fontsource** in `src/main.jsx` — no Google Fonts.
+`tailwind.config.js` registers three families:
+
+| Role | Font | Tailwind | Notes |
+|---|---|---|---|
+| Headings | **Bricolage Grotesque Variable** | `font-heading` | Section titles, hero name, project titles. Bold, tight tracking. |
+| Body | **Inter** (400/600/700) | `font-sans` | Default body text. |
+| Code / chrome | **JetBrains Mono** (400/600/700) | `font-mono` | Labels, nav, tags, keys, `//` and `::` prefixes, kbd, code wall. |
+
+Uppercase mono micro-labels with wide tracking (`text-[10–11px]
+uppercase tracking-widest`) are the dominant label style.
 
 ### Signature motifs
-- Manga **speed-line rays** + halftone behind the Hero.
-- **Speech-bubble** tagline with an ink tail.
-- Comic **starburst badge** (`ComicBurst.jsx`) in the Hero, gently rotating.
-- **Comic project panels** (`ComicPanel.jsx`): halftone + diagonal speed lines +
-  a big ink index number.
+
+- **Code wall** — `src/components/ui/CodeWall.jsx`, a canvas of falling
+  code-character streams behind the Hero, tinted with `--hex-accent` /
+  `--hex-accent-1`, source text from `src/data/codeWallSnippets.js`.
+  Reads theme colors live; static single draw under reduced motion.
+- **Terminal chrome** — `//` and `::` prefixes, `// NN.section` headings
+  (`SectionHeading.jsx`), `_` / `.` name treatments (`ATHUL_S_01`), window
+  dot rows (Skills GitHub panel, shortcut-help dialog), `boot.config` key/value
+  card in About.
+- **Generated project SVGs** — `src/components/ui/ProjectVisual.jsx` renders
+  deterministic inline SVGs per project id (spectrogram, federated diagram,
+  anomaly plot, dashboard; lattice fallback) from a seeded PRNG — no image
+  assets.
+- **Grid / scanline utilities** — `src/index.css` defines `.monitor` (61px
+  background grid), `.monitor-scanline` (scrolling scanline animation), and
+  `.grid-row` (32px grid) for use as section textures.
+- **Section rhythm** — every section is a full-width band with
+  `border-t border-white/10` and alternating `bg-void` / `bg-panel` tints.
 
 ### Motion
-Framer Motion, kept subtle:
-- Scroll reveals: fade + ~16px rise, staggered lists (`Reveal.jsx`).
-- Hero entrance, card hover lift, button press.
-- Everything is gated by `useReducedMotion()` / `prefers-reduced-motion`.
+
+Framer Motion, kept subtle and gated by `useReducedMotion()` /
+`prefers-reduced-motion`:
+
+- Scroll reveals: fade + ~10px rise, staggered (`Reveal.jsx`).
+- Hero entrance: staggered fade + 20px rise.
+- CSS pulses (status dots, theme dots) and the scanline animation are
+  disabled under `prefers-reduced-motion: reduce`.
+- Smooth scrolling is disabled under reduced motion (`index.css`).
 
 ---
 
 ## 2. Layout & sections
-Single page, smooth-scroll anchors, sticky nav with active-section highlighting.
+
+Single page, smooth-scroll anchors, sticky translucent navbar with
+active-section highlighting (`useActiveSection`, IntersectionObserver).
 
 ```
-Navbar → Hero → About(01) → Skills(02) → Experience(03)
+Navbar → Hero(#home) → About(01) → Skills(02) → Experience(03)
        → Projects(04) → Education(05) → Certifications(06) → Contact(07) → Footer
 ```
 
-- **Hero**: name, designation badge, tagline, intro, CTAs (View Projects, Resume,
-  GitHub, LinkedIn), pixel cube.
-- **Experience**: vertical ink timeline with pixel nodes (Aikya work + stack).
-- **Projects**: blocky cards with pixel sprite art, bullets, tech tags,
-  placeholder Code links.
-- All copy sourced only from the provided brief — **no invented facts**.
+- **Hero** — full-bleed code wall with void scrim + bottom fade; mono kicker
+  with blinking block cursor; large `font-heading` name; tagline; CTAs
+  (View Projects, Resume download, GitHub, LinkedIn). Min-height 70vh.
+- **About (01)** — two-column: mono bio + focus tags, `boot.config` panel.
+- **Skills (02)** — skill-group tiles plus a GitHub panel rendering live
+  snapshot data from `src/data/github-stats.json` (repo counts, language
+  bars colored by the `--hex-*` section tokens).
+- **Experience (03)** — vertical timeline with square accent nodes; current
+  role badged.
+- **Projects (04)** — cards with generated SVG visual, `PROJECT_NN` label,
+  title, blurb, tech tags, optional repo/demo links (rendered only when set).
+- **Education (05)** / **Certifications (06)** — data-driven lists.
+- **Contact (07)** — email CTA + social links in a panel.
+- **Footer** — mono signature, socials, copyright line.
+
+Sections after Hero are lazy-loaded (`React.lazy` + Suspense) in `App.jsx`.
+Layout is wrapped in `Container`; all copy comes from `src/data/`.
+
+### Keyboard shortcuts
+
+`1`–`6` jump to the six `siteConfig.nav` sections (Home, About, Skills,
+Experience, Projects, Contact) · `t` cycles theme · `?` toggles
+`ShortcutsHelp` · `Esc` closes. Ignored while typing in inputs
+(`useHotkeys.js`).
 
 ---
 
 ## 3. Accessibility
-- Pixel font is decorative; real text stays in the DOM for screen readers.
-- Ink-on-paper contrast comfortably exceeds WCAG AA.
-- Visible focus ring on all interactive elements (`:focus-visible`).
-- Skip-to-content link, semantic landmarks (`header`/`main`/`section`/`footer`),
-  `aria-current` on active nav, keyboard-friendly controls.
+
+- Skip-to-content link; semantic `header`/`main`/`section`/`footer`.
+- Visible `:focus-visible` ring (2px accent, offset) on all interactive
+  elements.
+- `aria-current` on the active nav link; `aria-expanded`/`aria-haspopup` on
+  menus; theme swatches expose `aria-pressed`/`aria-checked`.
+- Shortcut help is an `aria-modal` dialog with a labeled close button.
+- Decorative layers (code wall, SVGs, timeline rules) are `aria-hidden`.
+- Real text throughout — no font-based decoration that screen readers miss.
+- Contrast: `#E8F0EA` on `#06120D` far exceeds WCAG AA; `#91A397` body
+  secondary text also passes AA on void/panel/card.
+- All animation respects `prefers-reduced-motion`.
 
 ---
 
-## 4. Placeholders (swap-in later)
-In `src/data/siteConfig.js`, set these to activate real links; while empty the
-UI renders safe inert "soon" controls instead of broken links:
-`links.github`, `links.linkedin`, `links.resume`.
+## 4. Links & data
 
-Project repo/demo URLs live in `src/data/projects.js` (`repo`, `demo`).
+- `src/data/siteConfig.js` — `links.github`, `links.linkedin`, `links.resume`
+  (currently a Google Drive direct-download URL). Empty links render disabled
+  "coming soon" controls instead of broken anchors.
+- Project `repo`/`demo` URLs in `src/data/projects.js`; empty ones are hidden.
+- GitHub stats snapshot: `src/data/github-stats.json`, refreshed by
+  `scripts/fetch-github.mjs` during CI deploy.
+- `public/og.png` is generated by `scripts/generate-og.mjs` and referenced by
+  the social meta tags in `index.html`.
 
-To see how to switch the whole visual theme, see `THEMES.md`.
+To change the palette or add a theme, see `THEMES.md`.

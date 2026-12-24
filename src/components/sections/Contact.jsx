@@ -18,7 +18,11 @@ export default function Contact() {
 
         <Reveal>
           <div className="relative overflow-hidden border border-white/10 bg-panel p-6 sm:p-10">
-            <div className="absolute inset-0 module-grid opacity-30" aria-hidden="true" />
+            <div className="absolute inset-0 grid-row opacity-30" aria-hidden="true" />
+
+            <p className="relative mb-4 font-mono text-xs uppercase tracking-widest text-mut">
+              {'//'} 07.contact — CONNECTION_ESTABLISHED
+            </p>
 
             <div className="relative grid gap-8 lg:grid-cols-[1.3fr_1fr]">
               <div>
