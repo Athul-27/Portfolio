@@ -1,11 +1,13 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { Menu, X, Download, Github, Linkedin, Palette, Check } from 'lucide-react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { animate, spring } from 'animejs'
 import Container from '../layout/Container'
 import Button from '../ui/Button'
 import { siteConfig } from '../../data/siteConfig'
 import { useActiveSection } from '../../lib/useActiveSection'
 import { useTheme, THEME_OPTIONS } from '../../lib/useTheme'
+import { prefersReduced } from '../../lib/motion'
 
 function ThemeSwitcher() {
   const { theme, setTheme } = useTheme()
@@ -85,12 +87,25 @@ export default function Navbar() {
   const ids = useMemo(() => siteConfig.nav.map((n) => n.id), [])
   const active = useActiveSection(ids)
   const { theme, setTheme } = useTheme()
-  const reduce = useReducedMotion()
 
   const go = (id) => {
     setOpen(false)
     const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+    if (el) el.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth' })
+  }
+
+  const showLine = (e) => {
+    if (prefersReduced()) return
+    const line = e.currentTarget.querySelector('[data-nav-line]')
+    if (line) animate(line, { scaleX: 1, duration: 500, ease: spring({ bounce: 0.4 }) })
+  }
+
+  const hideLine = (e) => {
+    if (prefersReduced()) return
+    const line = e.currentTarget.querySelector('[data-nav-line]')
+    if (!line) return
+    const isActive = e.currentTarget.getAttribute('aria-current') === 'true'
+    animate(line, { scaleX: isActive ? 1 : 0, duration: 300, ease: 'out(4)' })
   }
 
   return (
@@ -114,6 +129,10 @@ export default function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => { e.preventDefault(); go(item.id) }}
+                  onMouseEnter={showLine}
+                  onMouseLeave={hideLine}
+                  onFocus={showLine}
+                  onBlur={hideLine}
                   className={`relative font-mono text-xs uppercase tracking-wider transition-colors ${
                     active === item.id ? 'text-accent' : 'text-mut hover:text-fg'
                   }`}
@@ -121,11 +140,9 @@ export default function Navbar() {
                 >
                   <span className="relative">{'::'}{item.label}</span>
                   <span
-                    className="absolute bottom-0 left-0 h-0.5 w-full bg-[rgb(var(--hex-accent))] nav-underline"
-                    style={{
-                      transition: reduce ? 'none' : 'transform 0.3s ease',
-                      transform: reduce ? 'scaleX(1)' : 'scaleX(0)',
-                    }}
+                    data-nav-line
+                    className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[rgb(var(--hex-accent))]"
+                    style={{ transform: active === item.id ? 'scaleX(1)' : 'scaleX(0)' }}
                   />
                 </a>
               </li>

@@ -1,12 +1,23 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { animate, createDrawable, onScroll } from 'animejs'
+import { useAnimeScope } from '../../lib/motion'
 
 export default function SectionHeading({ index, title, subtitle }) {
-  const reduce = useReducedMotion()
-  const underlineClasses =
-    'absolute bottom-0 left-0 right-0 h-0.5 bg-[rgb(var(--hex-accent))] origin-left'
+  const svgRef = useRef(null)
+
+  const root = useAnimeScope(() => {
+    const [drawable] = createDrawable(svgRef.current, 0, 0)
+    if (!drawable) return
+    animate(drawable, {
+      draw: ['0 0', '0 1'],
+      duration: 700,
+      ease: 'out(4)',
+      autoplay: onScroll({ target: svgRef.current, repeat: false }),
+    })
+  })
 
   return (
-    <div className="mb-10 sm:mb-14 relative">
+    <div ref={root} className="mb-10 sm:mb-14 relative">
       <div className="mb-4 flex items-center gap-3">
         <span className="font-mono text-sm tracking-wide text-accent sm:text-base">
           {'//'} {index}.md
@@ -19,18 +30,22 @@ export default function SectionHeading({ index, title, subtitle }) {
       {subtitle && (
         <p className="mt-3 max-w-2xl text-sm text-mut sm:text-base">{subtitle}</p>
       )}
-      {reduce ? (
-        <span className={underlineClasses} aria-hidden="true" />
-      ) : (
-        <motion.span
-          className={underlineClasses}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          aria-hidden="true"
+      <svg
+        ref={svgRef}
+        className="absolute bottom-0 left-0 h-0.5 w-full"
+        viewBox="0 0 100 2"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <line
+          x1="0"
+          y1="1"
+          x2="100"
+          y2="1"
+          strokeWidth="2"
+          style={{ stroke: 'rgb(var(--hex-accent))' }}
         />
-      )}
+      </svg>
     </div>
   )
 }
