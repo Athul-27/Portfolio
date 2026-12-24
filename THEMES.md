@@ -8,15 +8,15 @@ section layouts are independent of the active theme.
 
 ### 1. Tokens — `src/css/design-tokens.css`
 
-- A `:root` block mirrors the **emerald** palette (so the site is styled
+- A `:root` block mirrors the **matrix** palette (so the site is styled
   before any `data-theme` attribute exists).
 - One `[data-theme="..."]` block per theme overrides the same variables:
   `emerald`, `matrix`, `dark-tech`, `amber`, `indigo`.
 - Every color is a **space-separated RGB triple**, not a hex string:
 
   ```css
-  --hex-void: 6 18 13;      /* #06120D */
-  --hex-accent: 52 211 153; /* #34D399 */
+  --hex-void: 1 27 21;      /* #011B15 */
+  --hex-accent: 101 205 85; /* #65CD55 */
   ```
 
   This lets Tailwind apply opacity: `rgb(var(--hex-accent) / 0.5)`.
@@ -52,13 +52,13 @@ are theme-independent and defined here too.
 ### 3. Application and persistence — `src/lib/useTheme.jsx`
 
 - `THEMES = ['emerald', 'matrix', 'dark-tech', 'amber', 'indigo']`
-- `DEFAULT_THEME = 'emerald'`
+- `DEFAULT_THEME = 'matrix'`
 - `STORAGE_KEY = 'portfolio-theme'`
 - `setTheme(name)` writes `data-theme` on `<html>`, saves to
   `localStorage['portfolio-theme']`, and updates `<meta name="theme-color">`
   from the `VOID_RGB` map (one entry per theme).
 - `index.html` runs a small inline script before first paint that applies the
-  stored theme (or `emerald`), avoiding a flash of the wrong colors.
+  stored theme (or `matrix`), avoiding a flash of the wrong colors.
 - `ThemeProvider` wraps the app in `src/main.jsx`; components call
   `useTheme()`.
 
@@ -118,7 +118,7 @@ component.
 
 ## Notes
 
-- The `:root` block must keep matching emerald (or whatever
+- The `:root` block must keep matching matrix (or whatever
   `DEFAULT_THEME` becomes) — it is the pre-hydration default.
 - `darkMode: 'class'` in `tailwind.config.js` is unused; themes switch via
   the `data-theme` attribute, not a class.

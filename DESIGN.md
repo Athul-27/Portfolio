@@ -2,38 +2,38 @@
 
 Personal portfolio for **Athul S — Associate Software Engineer**.
 A dark terminal / oscilloscope aesthetic: near-black green-tinted surfaces,
-emerald accents, monospace chrome, and an animated code-wall hero. Personality
+matrix accents, monospace chrome, and an animated code-wall hero. Personality
 without gimmick.
 
 See `THEMES.md` for the token mechanism and how to switch palettes.
 
 ---
 
-## 1. Theme (current: emerald)
+## 1. Theme (current: matrix)
 
-Default theme **emerald**. All colors are CSS variables in
+Default theme **matrix**. All colors are CSS variables in
 `src/css/design-tokens.css` — the `:root` block below, mirrored by an explicit
-`[data-theme="emerald"]` block. Values are space-separated RGB triples
+`[data-theme="matrix"]` block. Values are space-separated RGB triples
 consumed by Tailwind as `rgb(var(--hex-*) / <alpha-value>)`.
 
-### Color tokens (`:root` / emerald)
+### Color tokens (`:root` / matrix)
 
 | Token | RGB | Hex | Use |
 |---|---|---|---|
-| `--hex-void` | `6 18 13` | `#06120D` | Page background |
-| `--hex-panel` | `10 26 19` | `#0A1A13` | Navbar/panel surfaces, grid lines |
-| `--hex-card` | `14 33 26` | `#0E211A` | Cards, tiles |
-| `--hex-fg` | `232 240 234` | `#E8F0EA` | Primary text |
-| `--hex-mut` | `145 163 151` | `#91A397` | Secondary text |
-| `--hex-dim` | `124 145 131` | `#7C9183` | Tertiary text, code comments |
-| `--hex-accent` | `52 211 153` | `#34D399` | Primary accent (CTAs, focus, highlights) |
-| `--hex-accent-1` | `110 231 160` | `#6EE7A0` | Highlight accent (code-wall heads, strings) |
-| `--hex-hero` | `110 231 160` | `#6EE7A0` | Hero accent |
-| `--hex-skill` | `16 185 129` | `#10B981` | Skills / language bars |
-| `--hex-exp` | `45 212 191` | `#2DD4BF` | Experience accent |
-| `--hex-proj` | `52 211 153` | `#34D399` | Projects accent |
-| `--hex-cert` | `110 231 160` | `#6EE7A0` | Certifications accent |
-| `--hex-edu` | `167 243 208` | `#A7F3D0` | Education accent |
+| `--hex-void` | `1 27 21` | `#011B15` | Page background |
+| `--hex-panel` | `6 36 28` | `#06241C` | Navbar/panel surfaces, grid lines |
+| `--hex-card` | `10 46 36` | `#0A2E24` | Cards, tiles |
+| `--hex-fg` | `224 246 222` | `#E0F6DE` | Primary text |
+| `--hex-mut` | `140 176 148` | `#8CB094` | Secondary text |
+| `--hex-dim` | `116 160 127` | `#74A07F` | Tertiary text, code comments |
+| `--hex-accent` | `101 205 85` | `#65CD55` | Primary accent (CTAs, focus, highlights) |
+| `--hex-accent-1` | `125 238 100` | `#7DEE64` | Highlight accent (code-wall heads, strings) |
+| `--hex-hero` | `125 238 100` | `#7DEE64` | Hero accent |
+| `--hex-skill` | `59 126 54` | `#3B7E36` | Skills / language bars |
+| `--hex-exp` | `73 148 67` | `#499443` | Experience accent |
+| `--hex-proj` | `101 205 85` | `#65CD55` | Projects accent |
+| `--hex-cert` | `163 238 138` | `#A3EE8A` | Certifications accent |
+| `--hex-edu` | `87 184 148` | `#57B894` | Education accent |
 
 Surfaces use thin `border-white/10` hairlines and ring-style shadows
 (`shadow-tech-sm` / `shadow-tech` / `shadow-tech-lg` in `tailwind.config.js`:
@@ -133,7 +133,7 @@ Experience, Projects, Contact) · `t` cycles theme · `?` toggles
 - Shortcut help is an `aria-modal` dialog with a labeled close button.
 - Decorative layers (code wall, SVGs, timeline rules) are `aria-hidden`.
 - Real text throughout — no font-based decoration that screen readers miss.
-- Contrast: `#E8F0EA` on `#06120D` far exceeds WCAG AA; `#91A397` body
+- Contrast: `#E0F6DE` on `#011B15` far exceeds WCAG AA; `#8CB094` body
   secondary text also passes AA on void/panel/card.
 - All animation respects `prefers-reduced-motion`.
 

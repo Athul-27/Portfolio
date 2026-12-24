@@ -9,7 +9,7 @@ export const THEME_OPTIONS = [
 ]
 
 export const THEMES = THEME_OPTIONS.map((t) => t.id)
-export const DEFAULT_THEME = 'emerald'
+export const DEFAULT_THEME = 'matrix'
 export const STORAGE_KEY = 'portfolio-theme'
 
 const VOID_RGB = Object.fromEntries(THEME_OPTIONS.map((t) => [t.id, t.voidRgb]))

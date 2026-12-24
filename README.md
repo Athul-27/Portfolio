@@ -58,7 +58,7 @@ buttons instead of broken anchors. Project `repo`/`demo` URLs live in
 
 ## Themes
 
-Five themes ship: **emerald** (default), **matrix**, **dark-tech**, **amber**,
+Five themes ship: **emerald**, **matrix** (default), **dark-tech**, **amber**,
 **indigo**. Switch via the palette button in the navbar or by pressing `t` to
 cycle. Colors are CSS variables in `src/css/design-tokens.css`. See
 `THEMES.md` for the mechanism and how to add a theme.

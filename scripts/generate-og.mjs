@@ -7,13 +7,13 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const OUTPUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'og.png');
 
-const VOID = '#06120D';
-const PANEL = '#0A1A13';
-const BORDER = '#20372A';
-const ACCENT = '#34D399';
-const BRIGHT = '#6EE7A0';
-const TEXT = '#E8F0EA';
-const MUTED = '#91A397';
+const VOID = '#011B15';
+const PANEL = '#06241C';
+const BORDER = '#1C4434';
+const ACCENT = '#65CD55';
+const BRIGHT = '#7DEE64';
+const TEXT = '#E0F6DE';
+const MUTED = '#8CB094';
 
 const SANS = "'Segoe UI', Arial, sans-serif";
 const MONO = "Consolas, 'Courier New', monospace";
