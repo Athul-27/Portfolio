@@ -33,18 +33,6 @@
 }
 
 @layer components {
-  .monitor {
-    background-color: rgb(var(--hex-void));
-    background-image:
-      linear-gradient(to right, rgb(var(--hex-panel)) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--hex-panel)) 1px, transparent 1px);
-    background-size: 61px 61px;
-  }
-
-  .monitor-scanline {
-    animation: monitor-scan 1.6s infinite linear;
-  }
-
   .grid-row {
     background-image:
       linear-gradient(rgb(var(--hex-panel)) 1px, transparent 1px),
@@ -128,15 +116,6 @@
   }
 }
 
-@keyframes monitor-scan {
-  0% {
-    background-position: 0 0, 0 50%;
-  }
-  100% {
-    background-position: 0 200%, 0 -200%;
-  }
-}
-
 @keyframes slide {
   0% {
     background-position: -200% 0;
@@ -162,7 +141,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .monitor-scanline,
   .loading-bar,
   .theme-dot {
     animation: none;

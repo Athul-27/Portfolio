@@ -1,16 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
-export const THEMES = ['emerald', 'matrix', 'dark-tech', 'amber', 'indigo']
+export const THEME_OPTIONS = [
+  { id: 'emerald', label: 'Emerald', swatch: 'rgb(52, 211, 153)', voidRgb: '6,18,13' },
+  { id: 'matrix', label: 'Matrix Green', swatch: 'rgb(101, 205, 85)', voidRgb: '1,27,21' },
+  { id: 'dark-tech', label: 'Dark Tech', swatch: 'rgb(255, 75, 75)', voidRgb: '5,5,5' },
+  { id: 'amber', label: 'Amber', swatch: 'rgb(255, 176, 32)', voidRgb: '10,8,0' },
+  { id: 'indigo', label: 'Indigo', swatch: 'rgb(129, 140, 248)', voidRgb: '6,6,15' },
+]
+
+export const THEMES = THEME_OPTIONS.map((t) => t.id)
 export const DEFAULT_THEME = 'emerald'
 export const STORAGE_KEY = 'portfolio-theme'
 
-const VOID_RGB = {
-  emerald: '6,18,13',
-  matrix: '1,27,21',
-  'dark-tech': '5,5,5',
-  amber: '10,8,0',
-  indigo: '6,6,15',
-}
+const VOID_RGB = Object.fromEntries(THEME_OPTIONS.map((t) => [t.id, t.voidRgb]))
 
 const ThemeContext = createContext(null)
 

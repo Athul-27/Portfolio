@@ -65,7 +65,8 @@ are theme-independent and defined here too.
 ### 4. UI entry points
 
 - Navbar palette button opens a swatch menu (`ThemeSwitcher` in
-  `src/components/layout/Navbar.jsx`, list duplicated in `THEME_OPTIONS`).
+  `src/components/layout/Navbar.jsx`), rendering the `THEME_OPTIONS` list
+  exported from `src/lib/useTheme.jsx`.
 - Mobile navbar shows the swatches inline.
 - Hotkey `t` cycles through `THEMES` (bound in `App.jsx`).
 
@@ -99,22 +100,16 @@ Example: a `solar` theme.
    }
    ```
 
-2. **Register the name** — add `'solar'` to `THEMES` in
-   `src/lib/useTheme.jsx`.
-
-3. **Add its void color** — add `solar: '18,14,6'` (comma-separated) to the
-   `VOID_RGB` map in the same file, so `theme-color` meta updates correctly.
-
-4. **Add a navbar swatch** — append to `THEME_OPTIONS` in
-   `src/components/layout/Navbar.jsx`:
+2. **Register it in one place** — append a single entry to `THEME_OPTIONS`
+   in `src/lib/useTheme.jsx`. It carries the id, the navbar swatch label and
+   color, and the void color used for `<meta name="theme-color">`. `THEMES`
+   and `VOID_RGB` are both derived from this list, so nothing else changes:
 
    ```js
-   { id: 'solar', label: 'Solar', swatch: 'rgb(255, 180, 60)' },
+   { id: 'solar', label: 'Solar', swatch: 'rgb(255, 180, 60)', voidRgb: '18,14,6' },
    ```
 
-   (`THEME_OPTIONS` is a separate list from `THEMES` — both must be updated.)
-
-5. **Verify** — `npm run dev`, open the palette menu, select the theme, then
+3. **Verify** — `npm run dev`, open the palette menu, select the theme, then
    reload to confirm persistence. Press `t` to confirm it appears in the
    cycle order.
 

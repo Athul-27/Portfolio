@@ -68,9 +68,8 @@ uppercase tracking-widest`) are the dominant label style.
   deterministic inline SVGs per project id (spectrogram, federated diagram,
   anomaly plot, dashboard; lattice fallback) from a seeded PRNG — no image
   assets.
-- **Grid / scanline utilities** — `src/index.css` defines `.monitor` (61px
-  background grid), `.monitor-scanline` (scrolling scanline animation), and
-  `.grid-row` (32px grid) for use as section textures.
+- **Grid utility** — `src/index.css` defines `.grid-row` (32px grid) for use as
+  a section texture; the Contact card uses it as a backdrop.
 - **Section rhythm** — every section is a full-width band with
   `border-t border-white/10` and alternating `bg-void` / `bg-panel` tints.
 

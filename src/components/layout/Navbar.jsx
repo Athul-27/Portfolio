@@ -5,15 +5,7 @@ import Container from '../layout/Container'
 import Button from '../ui/Button'
 import { siteConfig } from '../../data/siteConfig'
 import { useActiveSection } from '../../lib/useActiveSection'
-import { useTheme } from '../../lib/useTheme'
-
-const THEME_OPTIONS = [
-  { id: 'emerald', label: 'Emerald', swatch: 'rgb(52, 211, 153)' },
-  { id: 'matrix', label: 'Matrix Green', swatch: 'rgb(101, 205, 85)' },
-  { id: 'dark-tech', label: 'Dark Tech', swatch: 'rgb(255, 75, 75)' },
-  { id: 'amber', label: 'Amber', swatch: 'rgb(255, 176, 32)' },
-  { id: 'indigo', label: 'Indigo', swatch: 'rgb(129, 140, 248)' },
-]
+import { useTheme, THEME_OPTIONS } from '../../lib/useTheme'
 
 function ThemeSwitcher() {
   const { theme, setTheme } = useTheme()
