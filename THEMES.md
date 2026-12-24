@@ -11,7 +11,7 @@ section layouts are independent of the active theme.
 - A `:root` block mirrors the **matrix** palette (so the site is styled
   before any `data-theme` attribute exists).
 - One `[data-theme="..."]` block per theme overrides the same variables:
-  `emerald`, `matrix`, `dark-tech`, `amber`, `indigo`.
+  `matrix`, `dark-tech`, `amber`.
 - Every color is a **space-separated RGB triple**, not a hex string:
 
   ```css
@@ -51,7 +51,7 @@ are theme-independent and defined here too.
 
 ### 3. Application and persistence — `src/lib/useTheme.jsx`
 
-- `THEMES = ['emerald', 'matrix', 'dark-tech', 'amber', 'indigo']`
+- `THEMES = ['matrix', 'dark-tech', 'amber']`
 - `DEFAULT_THEME = 'matrix'`
 - `STORAGE_KEY = 'portfolio-theme'`
 - `setTheme(name)` writes `data-theme` on `<html>`, saves to
@@ -74,7 +74,7 @@ The hero `CodeWall` reads `--hex-accent` / `--hex-accent-1` via
 `getComputedStyle` and re-reads them when `data-theme` mutates, so the canvas
 recolors live.
 
-## Adding a sixth theme (step by step)
+## Adding a new theme (step by step)
 
 Example: a `solar` theme.
 
@@ -122,5 +122,5 @@ component.
   `DEFAULT_THEME` becomes) — it is the pre-hydration default.
 - `darkMode: 'class'` in `tailwind.config.js` is unused; themes switch via
   the `data-theme` attribute, not a class.
-- Old light/comic/Minecraft themes are gone; do not reintroduce
-  font or decor swaps — everything flows from these tokens.
+- Old light/comic/Minecraft themes and the retired emerald/indigo palettes
+  are gone; do not reintroduce them — everything flows from these tokens.

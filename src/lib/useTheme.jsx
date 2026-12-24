@@ -1,11 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 export const THEME_OPTIONS = [
-  { id: 'emerald', label: 'Emerald', swatch: 'rgb(52, 211, 153)', voidRgb: '6,18,13' },
   { id: 'matrix', label: 'Matrix Green', swatch: 'rgb(101, 205, 85)', voidRgb: '1,27,21' },
   { id: 'dark-tech', label: 'Dark Tech', swatch: 'rgb(255, 75, 75)', voidRgb: '5,5,5' },
   { id: 'amber', label: 'Amber', swatch: 'rgb(255, 176, 32)', voidRgb: '10,8,0' },
-  { id: 'indigo', label: 'Indigo', swatch: 'rgb(129, 140, 248)', voidRgb: '6,6,15' },
 ]
 
 export const THEMES = THEME_OPTIONS.map((t) => t.id)
